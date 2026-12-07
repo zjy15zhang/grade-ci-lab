@@ -10,13 +10,13 @@ pipeline {
     }
     stages {
         stage('Install') {
-            steps { bat 'npm.cmd ci' }
+            steps { sh 'npm ci' }
         }
         stage('Build') {
-            steps { bat 'npm.cmd run build' }
+            steps { sh 'npm run build' }
         }
         stage('API tests') {
-            steps { bat 'npm.cmd test' }
+            steps { sh 'npm test' }
             post {
                 always { junit 'reports/newman.xml' }
             }
@@ -25,7 +25,7 @@ pipeline {
             steps { archiveArtifacts artifacts: 'dist/**', fingerprint: true }
         }
         stage('Deploy to staging') {
-            steps { bat 'npm.cmd run deploy' }
+            steps { sh 'npm run deploy' }
         }
     }
 }
