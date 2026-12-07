@@ -1,0 +1,20 @@
+{
+  "name": "grade-ci-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "用成绩判定接口练习 Postman、Newman、GitHub Actions 和 Jenkins",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node src/grade.cjs",
+    "test:api": "newman run postman/grade.json -e postman/local.json -r cli,junit --reporter-junit-export reports/newman.xml",
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/check.cjs",
+    "staging": "node scripts/staging.cjs",
+    "deploy": "node scripts/deploy.cjs"
+  },
+  "devDependencies": {
+    "newman": "6.2.3"
+  }
+}

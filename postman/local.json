@@ -1,0 +1,13 @@
+{
+  "id": "d24817a4-9ee7-4a8c-996a-6217bcbf1558",
+  "name": "Grade local",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
